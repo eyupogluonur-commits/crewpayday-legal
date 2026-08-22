@@ -19,7 +19,7 @@
 <body>
 <main>
   <h1>CrewPayDay — Privacy Policy</h1>
-  <p class="updated">Last updated 2026-08-14</p>
+  <p class="updated">Last updated 2026-08-22</p>
   <p>CrewPayDay is a personal salary-estimation tool for cabin crew. This policy explains exactly what data CrewPayDay handles, why, how long it is kept, and how you can delete it.</p>
   <p>CrewPayDay is an independent tool. It is not an official payroll system and is not endorsed by or affiliated with any airline.</p>
 
@@ -36,20 +36,22 @@
   <p>Together with the details above, CrewPayDay stores your approval status (pending, approved or rejected), the date your account was created and the date it was approved. The administrator can see this information in order to review access requests.</p>
   <p>An administrative activity log records approval, rejection and deletion actions (who acted, on which account, and when) so access decisions remain auditable.</p>
 
-  <h2>3. Roster / PDF data</h2>
-  <p>When you upload a roster, the file is sent to the CrewPayDay server, the text is extracted, the salary is calculated and the result is returned to your device.</p>
-  <p>Roster files and extracted roster content are processed in memory for that single request and are NOT stored in the CrewPayDay database. Nothing from your roster is retained on the server after the response is sent.</p>
+  <h2>3. Roster, calendar and file data</h2>
+  <p>When you connect a crew calendar, CrewPayDay reads only the calendar you select. Calendar events are converted on your device into normalized duty information. Raw calendar descriptions are not stored and are not sent to the CrewPayDay server.</p>
+  <p>When you select a CrewAccess .ics file, the file is read and parsed locally on your device. The raw .ics file and its descriptions are not uploaded. When you upload a PDF roster, the PDF is sent to the CrewPayDay server so its text can be extracted.</p>
+  <p>For a salary calculation, the resulting normalized roster data (such as duty dates, times, routes and flight numbers) is sent to the CrewPayDay server. Roster files, raw calendar descriptions and normalized roster data are processed in memory for that request and are NOT retained in the CrewPayDay database after the response is sent.</p>
+  <p>Normalized duties may also be written to the on-device Roster Calendar so you can review duties, absences, layovers, changes, short-rest advisories and compliance findings inside the app.</p>
 
   <h2>4. Salary calculation results and history</h2>
   <p>Calculation results are stored ONLY on your own device, so you can reopen past results offline. They are not uploaded to or retained on the CrewPayDay server, and the administrator cannot see them.</p>
   <p>Deleting a history entry, or deleting the app, removes that data from your device.</p>
 
   <h2>5. Settings you configure</h2>
-  <p>Your crew position, seniority, base airport, exchange-rate preference, theme and privacy-mode preference are stored on your device only. Pay rates themselves are resolved on the server and are not editable by you.</p>
+  <p>Your crew position, seniority, base airport, exchange-rate preference, theme, privacy-mode preference, app-lock preference, selected calendar metadata and alert preferences are stored on your device. Pay rates themselves are resolved on the server and are not editable by you.</p>
 
-  <h2>6. Push notification and device information</h2>
-  <p>CrewPayDay sends exactly one kind of notification, and only to the administrator: an alert that a new user has requested access.</p>
-  <p>A device push token is registered ONLY when someone signs in to the administrator console on that device. Crew users never register a push token and never receive notifications from CrewPayDay.</p>
+  <h2>6. Notifications and device information</h2>
+  <p>If you explicitly grant notification permission, CrewPayDay can show local, on-device alerts for roster changes, new actionable FTL findings and short-rest advisories. These alert messages use limited summaries and do not include raw roster descriptions, flight numbers, airports, hotel details or personal information.</p>
+  <p>A remote push notification is used only to alert the administrator that a new user has requested access. A device push token is registered only when someone signs in to the administrator console on that device.</p>
   <p>The administrator device token is relayed to the push delivery provider for the purpose of sending that notification. It is not stored in the CrewPayDay user database and is never shown to other users.</p>
 
   <h2>7. Device identifier and fair use of the free allowance</h2>
@@ -71,7 +73,8 @@
   <ul>
     <li>To verify that you are cabin crew and to let the administrator approve or reject your access request</li>
     <li>To restrict the app to approved users only</li>
-    <li>To calculate a salary estimate from the roster you upload</li>
+    <li>To normalize a roster, maintain your on-device Roster Calendar and calculate a salary estimate</li>
+    <li>To provide on-device roster-change, rest and compliance information when you choose to use those features</li>
     <li>To notify the administrator that a new access request is waiting</li>
   </ul>
 
@@ -81,7 +84,7 @@
   <h2>12. Third-party services actually used</h2>
   <p>No other third party receives your data. CrewPayDay does not share your personal data with any airline.</p>
   <ul>
-    <li>Push notification delivery — used only to deliver the administrator "new access request" alert; receives the administrator device token and the notification text.</li>
+    <li>Push notification delivery — used only for the administrator "new access request" alert; receives the administrator device token and the notification text. Crew roster alerts are scheduled locally on the crew member's device.</li>
     <li>Public exchange-rate sources — queried for the EUR/TRY rate. These requests contain no personal data.</li>
     <li>Apple App Store / Google Play — process the subscription purchase itself. CrewPayDay receives no payment details from them.</li>
     <li>RevenueCat — manages and verifies subscription status; receives the subscription identifier for your purchase and returns whether Premium is active.</li>
@@ -89,15 +92,16 @@
 
   <h2>13. Data storage and retention</h2>
   <p>Account data (name, surname, company email, Client ID, approval status and dates) is stored on the CrewPayDay server for as long as your account exists.</p>
-  <p>Roster files and extracted roster data are never stored — they exist only for the duration of the request.</p>
-  <p>Salary results, history and settings live on your device until you delete them or remove the app.</p>
+  <p>Roster files, raw calendar descriptions and server-side roster data are never retained — they exist only for the duration of local parsing or the calculation request.</p>
+  <p>Salary results, history, the Roster Calendar, calendar connection metadata, settings and alert-deduplication records live on your device until you delete the applicable data or remove the app.</p>
+  <p>Support Diagnostics keeps at most the five most recent completed, privacy-filtered reports on your device. Raw PDF or ICS content, authorization tokens, calendar UIDs and raw event notes are not stored in those reports. Optional unrecognized-event labels are shown only in memory when you explicitly enable them for preview and are not persisted.</p>
   <p>Administrative activity-log entries are retained so access decisions remain auditable.</p>
   <p>The device identifier, the free-usage record for that device and your subscription status (active/inactive only) are retained for as long as they are needed to apply the free allowance and Premium access correctly.</p>
 
   <h2>14. Account deletion</h2>
   <p>You can delete your account at any time from inside the app: Settings → Account → Delete Account. No email, phone call or message to support is required.</p>
   <p>Deletion is immediate and permanent: your account record and the personal data in it (name, surname, company email, Client ID, approval status) are removed from the server, and your session stops working straight away.</p>
-  <p>To also remove locally stored results, delete your history in the app or uninstall the app.</p>
+  <p>Device-local results and diagnostics have their own in-app delete controls. Removing the app clears its remaining device-local data.</p>
 
   <h2>15. Security</h2>
   <ul>
@@ -109,7 +113,7 @@
   </ul>
 
   <h2>16. Your rights</h2>
-  <p>You can ask what data is held about you, ask for it to be corrected, and delete it yourself at any time using the in-app Delete Account flow. Because roster data and results are never stored on the server, there is no server-side roster history to export.</p>
+  <p>You can ask what account data is held about you, ask for it to be corrected, and delete your account yourself at any time using the in-app Delete Account flow. You can separately delete on-device history and Support Diagnostics from their in-app controls. Because roster data and results are never stored on the server, there is no server-side roster history to export.</p>
 
   <h2>17. Children</h2>
   <p>CrewPayDay is intended for professional cabin crew and is not directed at children.</p>
